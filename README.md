@@ -82,7 +82,7 @@ Generated with `python evaluate.py --input data/cases.csv` (sacrebleu 2.6.0, tok
 
 ## Key Observations
 
-- **High chrF, critical terminology error (Case 3):** chrF = 76.98 — the second-highest among all 13 sentences — yet the MT output completely misses the standard ATC verb "squawk," replacing it with a descriptive paraphrase ("set the transponder code"). The high score is driven by overlapping surrounding syntax; the single critical domain term is invisible to character n-gram overlap.
+- **High chrF, critical terminology error (Case 3):** chrF = 76.98 — the fourth-highest among all 13 sentences — yet the MT output completely misses the standard ATC verb "squawk," replacing it with a descriptive paraphrase ("set the transponder code"). The high score is driven by overlapping surrounding syntax; the single critical domain term is invisible to character n-gram overlap.
 
 - **Highest BLEU in the dataset, clear register mismatch (Case 6):** BLEU = 70.71 and chrF = 80.67 — the highest scores overall — despite a definitive register error: "completed" (formal/neutral) vs. "notched" (sports register). The near-perfect lexical overlap on all other tokens inflates both metrics, masking the fact that the MT output would sound unnatural in live sports commentary.
 
