@@ -24,13 +24,13 @@ Requires Python 3.9+ and [`sacrebleu`](https://github.com/mjpost/sacrebleu).
 ```bash
 # 1. Create and activate a virtual environment (optional but recommended)
 python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+source .venv/bin/activate
 
 # 2. Install dependencies
-pip install sacrebleu
+pip install -r requirements.txt
 
 # 3. Run the evaluation script
-python3 evaluate.py --input data/cases.csv
+python evaluate.py --input data/cases.csv
 ```
 
 The script prints a GitHub-Flavored Markdown table along with corpus-level summary scores and reproducible SacreBLEU signatures.
