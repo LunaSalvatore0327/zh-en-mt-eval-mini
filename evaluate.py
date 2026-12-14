@@ -33,7 +33,7 @@ def evaluate_cases(cases: List[Dict[str, str]]) -> str:
     chrf = CHRF()
 
     lines = [
-        "| ID | Domain | Error Type | BLEU | chrF | MT Output | Reference | Human Note |",
+        "| ID | Domain | Error Type | BLEU | chrF | Candidate Output | Reference | Human Note |",
         "|---:|---|---|---:|---:|---|---|---|",
     ]
 
@@ -43,6 +43,7 @@ def evaluate_cases(cases: List[Dict[str, str]]) -> str:
     for row in cases:
         hyp = row["mt_output"].strip()
         ref = row["reference"].strip()
+
         hypotheses.append(hyp)
         references.append(ref)
 
@@ -50,14 +51,9 @@ def evaluate_cases(cases: List[Dict[str, str]]) -> str:
         c_score = chrf.sentence_score(hyp, [ref]).score
 
         lines.append(
-            f"| {escape_md(row['id'])} "
-            f"| {escape_md(row['domain'])} "
-            f"| `{escape_md(row['error_type'])}` "
-            f"| {b_score:.2f} "
-            f"| {c_score:.2f} "
-            f"| {escape_md(hyp)} "
-            f"| {escape_md(ref)} "
-            f"| {escape_md(row['human_note'])} |"
+            f"| {escape_md(row['id'])} | {escape_md(row['domain'])} | "
+            f"`{escape_md(row['error_type'])}` | {b_score:.2f} | {c_score:.2f} | "
+            f"{escape_md(hyp)} | {escape_md(ref)} | {escape_md(row['human_note'])} |"
         )
 
     corpus_b = corp_bleu.corpus_score(hypotheses, [references]).score
@@ -70,6 +66,7 @@ def evaluate_cases(cases: List[Dict[str, str]]) -> str:
             f"BLEU = `{corpus_b:.2f}` | chrF = `{corpus_c:.2f}`",
             "",
             "**SacreBLEU signatures:**",
+            "",
             f"- Sentence BLEU: `{sent_bleu.get_signature()}`",
             f"- Corpus BLEU: `{corp_bleu.get_signature()}`",
             f"- chrF: `{chrf.get_signature()}`",
@@ -86,7 +83,7 @@ def main() -> None:
         "--input",
         type=Path,
         default=Path("data/cases.csv"),
-        help="Path to the input CSV file (default: data/cases.csv).",
+        help="Path to the input CSV file.",
     )
     args = parser.parse_args()
 
